@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 import Header from '../../components/Header'
 import Footer from '../../components/Footer'
 import ThreeBackground from '../../components/ThreeBackground'
+import ProjectShowcaseLoupe from '../../components/ProjectShowcaseLoupe'
 import { GithubIcon } from '../../components/Icons'
 import { ExternalLink, ArrowLeft, ArrowRight, CheckCircle, Cpu, Zap, Activity, Gauge, Server } from 'lucide-react'
 import { PROJECTS } from '../../../data/projects'
@@ -57,7 +58,10 @@ export default async function ProjectDetailPage(props) {
             <span className="text-[#c4b7a1]">{project.year}</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black uppercase tracking-tight font-syne text-[#f4ede0] mb-6 leading-[1.05] break-words">
+          <h1
+            className="text-2xl sm:text-5xl md:text-6xl lg:text-7xl font-black uppercase tracking-tight font-syne text-[#f4ede0] mb-6 leading-[1.08]"
+            style={{ overflowWrap: 'normal', wordBreak: 'normal' }}
+          >
             {project.title}
           </h1>
 
@@ -103,62 +107,51 @@ export default async function ProjectDetailPage(props) {
         {/* Honest Project Facts */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-16 p-4 sm:p-6 rounded-2xl bg-[#0f1a30]/80 border border-[#f4ede0]/15">
           <div className="p-2 sm:p-3 min-w-0">
-            <span className="text-[10px] font-mono uppercase text-[#c4b7a1] block mb-1 truncate">
+            <span className="text-[10px] font-mono uppercase text-[#c4b7a1] block mb-1">
               Year
             </span>
-            <div className="flex items-center gap-2 font-syne font-black text-xl sm:text-2xl text-[#f4ede0] truncate">
+            <div className="flex items-center gap-2 font-syne font-black text-base sm:text-xl text-[#f4ede0]">
               <Gauge className="w-4 h-4 shrink-0 text-[#ff6b5b]" />
               <span>{project.year}</span>
             </div>
           </div>
 
           <div className="p-2 sm:p-3 min-w-0">
-            <span className="text-[10px] font-mono uppercase text-[#c4b7a1] block mb-1 truncate">
+            <span className="text-[10px] font-mono uppercase text-[#c4b7a1] block mb-1">
               Type
             </span>
-            <div className="flex items-center gap-2 font-syne font-black text-xl sm:text-2xl text-[#ff6b5b] truncate">
+            <div className="flex items-center gap-2 font-syne font-black text-base sm:text-xl text-[#ff6b5b]">
               <Zap className="w-4 h-4 shrink-0" />
               <span>{project.category}</span>
             </div>
           </div>
 
           <div className="p-2 sm:p-3 min-w-0">
-            <span className="text-[10px] font-mono uppercase text-[#c4b7a1] block mb-1 truncate">
+            <span className="text-[10px] font-mono uppercase text-[#c4b7a1] block mb-1">
               Source
             </span>
-            <div className="flex items-center gap-2 font-syne font-black text-xl sm:text-2xl text-[#f4ede0] truncate">
+            <div className="flex items-center gap-2 font-syne font-black text-base sm:text-xl text-[#f4ede0]">
               <Server className="w-4 h-4 shrink-0 text-[#ff6b5b]" />
               <span>{project.githubUrl ? 'Open Source' : 'Client Build'}</span>
             </div>
           </div>
 
           <div className="p-2 sm:p-3 min-w-0">
-            <span className="text-[10px] font-mono uppercase text-[#c4b7a1] block mb-1 truncate">
+            <span className="text-[10px] font-mono uppercase text-[#c4b7a1] block mb-1">
               Status
             </span>
-            <div className="flex items-center gap-2 font-syne font-black text-xl sm:text-2xl text-[#ff6b5b] truncate">
+            <div className="flex items-center gap-2 font-syne font-black text-base sm:text-xl text-[#ff6b5b]">
               <Activity className="w-4 h-4 shrink-0" />
               <span>{project.liveUrl ? 'Live' : 'Code Only'}</span>
             </div>
           </div>
         </div>
-        {/* Full Showcase Image Banner */}
-        <div className="relative aspect-16/9 w-full overflow-hidden rounded-3xl border border-[#f4ede0]/15 bg-[#0c1527] shadow-2xl mb-16">
-          <Image
-            src={project.imageSrc}
-            alt={project.title}
-            fill
-            sizes="100vw"
-            priority
-            className="object-cover filter brightness-95"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0c1527]/90 via-transparent to-transparent pointer-events-none" />
-          <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between">
-            <span className="px-3.5 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider bg-[#0c1527]/90 backdrop-blur-md text-[#f4ede0] border border-[#f4ede0]/15">
-              {project.highlight}
-            </span>
-          </div>
-        </div>
+        {/* Full Showcase Image Banner with Magnifying Loupe */}
+        <ProjectShowcaseLoupe
+          src={project.imageSrc}
+          alt={project.title}
+          highlight={project.highlight}
+        />
 
         {/* Technical Architecture Breakdown */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-20">

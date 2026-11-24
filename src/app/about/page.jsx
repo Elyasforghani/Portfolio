@@ -7,6 +7,7 @@ import Header from '../components/Header'
 import Footer from '../components/Footer'
 import ThreeBackground from '../components/ThreeBackground'
 import Capabilities from '../components/Capabilities'
+import CareerRoadmap from '../components/CareerRoadmap'
 import { Code2, Database, Layers, GraduationCap, Radio, ArrowRight, ArrowUpRight } from 'lucide-react'
 
 export default function AboutPage() {
@@ -202,61 +203,8 @@ export default function AboutPage() {
           </div>
         </div>
 
-        {/* Chronological Timeline */}
-        <div>
-          <h2 className="text-3xl sm:text-4xl font-black uppercase tracking-tight font-syne text-[#f4ede0] mb-12">
-            Timeline
-          </h2>
-
-          <div className="space-y-6">
-            {timeline.map((item, idx) => {
-              const Icon = item.icon
-              return (
-                <div
-                  key={idx}
-                  className="p-6 sm:p-8 rounded-3xl bg-[#0f1a30]/85 border border-[#f4ede0]/15 hover:border-[#ff6b5b]/50 transition-colors flex flex-col md:flex-row md:items-start justify-between gap-6 shadow-xl"
-                >
-                  <div className="flex items-start gap-4">
-                    <div className="p-3 rounded-2xl bg-[#14213d] border border-[#f4ede0]/15 shrink-0">
-                      <Icon className="w-5 h-5 text-[#ff6b5b]" />
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-3 mb-1 flex-wrap">
-                        <span className="text-xs font-mono text-[#ff6b5b] font-bold">
-                          {item.period}
-                        </span>
-                        <span className="text-[10px] font-mono uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-white/5 border border-[#f4ede0]/15 text-[#c4b7a1]">
-                          {item.badge}
-                        </span>
-                      </div>
-                      <h3 className="font-syne font-black text-xl sm:text-2xl text-[#f4ede0] uppercase tracking-tight">
-                        {item.role}
-                      </h3>
-                      <span className="text-xs font-mono text-[#c4b7a1] block mb-3">
-                        {item.org}
-                      </span>
-                      <p className="text-sm text-[#c4b7a1] font-light leading-relaxed max-w-2xl font-sans">
-                        {item.description}
-                      </p>
-                      {item.paperUrl && (
-                        <a
-                          href={item.paperUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          data-cursor="PAPER"
-                          className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-[#ff6b5b] hover:text-[#f4ede0] transition-colors mt-4 font-semibold"
-                        >
-                          <span>Inspect Conference Paper on Civilica</span>
-                          <ArrowUpRight className="w-3.5 h-3.5" />
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              )
-            })}
-          </div>
-        </div>
+        {/* Chronological Timeline (Scroll-Drawn Roadmap) */}
+        <CareerRoadmap items={timeline} />
       </main>
 
       {/* Interactive Capabilities & Disciplines Deck */}

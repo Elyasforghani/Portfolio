@@ -6,6 +6,7 @@ import Footer from '../components/Footer'
 import ThreeBackground from '../components/ThreeBackground'
 import SystemPipelineSimulator from '../components/SystemPipelineSimulator'
 import HorizontalGallery from '../components/HorizontalGallery'
+import FluidShaderShowcase from '../components/FluidShaderShowcase'
 import { Droplets, Gem } from 'lucide-react'
 import * as THREE from 'three'
 
@@ -360,6 +361,11 @@ export default function LabPage() {
         {/* Experiment 04: Multi-Axis Photographic Archive Reel */}
         <div className="mt-16">
           <HorizontalGallery />
+        </div>
+
+        {/* Experiment 05: GLSL Navier-Stokes Fluid Image Advection */}
+        <div className="mt-16">
+          <FluidShaderShowcase />
         </div>
       </main>
 

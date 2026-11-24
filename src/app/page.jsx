@@ -17,6 +17,10 @@ const EngineeringPhilosophy = dynamic(
   () => import('./components/EngineeringPhilosophy')
 )
 
+const EditorialStatsBand = dynamic(
+  () => import('./components/EditorialStatsBand')
+)
+
 const ContactCTA = dynamic(() => import('./components/ContactCTA'))
 
 export default function Page() {
@@ -42,7 +46,10 @@ export default function Page() {
         {/* 05 / Thermodynamic Laws & Software First Principles */}
         <EngineeringPhilosophy />
 
-        {/* 06 / Kinetic Collaboration Call-To-Action with Inverted Marquees */}
+        {/* 06 / Editorial Metrics & Production Scale */}
+        <EditorialStatsBand />
+
+        {/* 07 / Kinetic Collaboration Call-To-Action with Inverted Marquees */}
         <ContactCTA />
       </main>
 
