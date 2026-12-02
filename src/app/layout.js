@@ -59,6 +59,7 @@ export default function RootLayout({ children }) {
 
   return (
     <html lang="en" className={` antialiased`}>
+    <meta name="google-site-verification" content="UnzduDZIxVXtkHdLWoKWQmY82j7DClnclXBS0LKZohw" />
       <body className="bg-[#14213d] text-[#f4ede0] selection:bg-[#f4ede0] selection:text-[#14213d] font-sans">
         <ScrollProgressBar />
         <FilmGrain />
